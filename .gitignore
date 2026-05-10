@@ -1,0 +1,30 @@
+# Entornos locales
+venv/
+.venv/
+env/
+
+# Cache y artefactos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos de salida generados por el proceso OCR/RPA
+salidas/
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.temp
+
+# Configuracion local
+.env
+.env.*
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

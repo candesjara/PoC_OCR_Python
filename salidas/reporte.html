@@ -15,6 +15,16 @@
             color: #1f2937;
         }
 
+        h3 {
+            margin: 0 0 10px 0;
+            color: #111827;
+        }
+
+        h4 {
+            margin: 0 0 8px 0;
+            color: #374151;
+        }
+
         .resumen {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -45,17 +55,1338 @@
         th {
             background-color: #eef2f7;
         }
+
+        .comparativo {
+            background-color: white;
+            border: 1px solid #d7dde7;
+            margin-bottom: 18px;
+            padding: 14px;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .meta span {
+            background-color: #eef2f7;
+            border: 1px solid #d7dde7;
+            padding: 5px 8px;
+            font-size: 13px;
+        }
+
+        .columnas-comparativo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        .columnas-comparativo section {
+            border: 1px solid #e5e7eb;
+            background-color: #fbfcfe;
+            padding: 10px;
+        }
+
+        pre {
+            margin: 0;
+            max-height: 360px;
+            overflow: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 12px;
+            line-height: 1.45;
+        }
     </style>
 </head>
 <body>
     <h1>Extraccion automatica de datos desde facturas</h1>
 
     <div class="resumen">
-        <div class="dato">Total de facturas encontradas: 10</div>
-        <div class="dato">Procesadas correctamente: 10</div>
-        <div class="dato">Requieren revision: 0</div>
+        <div class="dato">Facturas incluidas en la POC: 10</div>
+        <div class="dato">Procesadas correctamente: 7</div>
+        <div class="dato">Requieren revision: 3</div>
         <div class="dato">Con error: 0</div>
     </div>
+
+    <h2>Comparativo OCR vs Ollama</h2>
+    
+        <article class="comparativo">
+            <h3>1. batch1-0001.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: 5640.17</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 51109338
+
+Date of issue: 04/13/2013
+
+Seller: Client:
+
+Andrews, Kirby and Valdez Becker Ltd
+
+58861 Gonzalez Prairie 8012 Stewart Summit Apt. 455
+Lake Daniellefurt, IN 57228 North Douglas, AZ 95355
+
+Tax Id: 945-82-2137 Tax Id: 942-80-0517
+
+IBAN: GB75MCRL06841367619257
+
+ITEMS
+No. Description Qty UM Net price Net worth VAT [%] Gross
+worth
+ils CLEARANCE! Fast Dell Desktop 3,00 each 209,00 627,00 10% 689,70
+Computer PC DUAL CORE
+WINDOWS 10 4/8/16GB RAM
+2. HP T520 Thin Client Computer 5,00 each 37,75 188,75 10% 207,63
+AMD GX-212JC 1.2GHz 4GB RAM
+TESTED !!READ BELOW!!
+3: gaming pc desktop computer 1,00 each 400,00 400,00 10% 440,00
+4. 12-Core Gaming Computer 3,00 each 464,89 1 394,67 10% 1 534,14
+Desktop PC Tower Affordable
+GAMING PC 8GB AMD Vega RGB
+Dy Custom Build Dell Optiplex 9020 5,00 each 221,99 1 109,95 10% 1 220,95
+MT i5-4570 3.20GHz Desktop
+Computer PC
+6. Dell Optiplex 990 MT Computer 4,00 each 269,95 1 079,80 10% 1 187,78
+PC Quad Core i7 3.4GHz 16GB
+2TB HD Windows 10 Pro
+ds Dell Core 2 Duo Desktop 5,00 each 168,00 840,00 10% 924,00
+Computer | Windows XP Pro |
+4GB | 500GB
+SUMMARY
+VAT [%] Net worth VAT Gross worth
+10% 5 640,17 564,02 6 204,19
+
+Total $5 640,17 $ 564,02 $ 6 204,19</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;51109338&quot;,
+  &quot;proveedor&quot;: &quot;Andrews, Kirby and Valdez Becker Ltd&quot;,
+  &quot;nit_o_identificacion&quot;: &quot;945-82-2137&quot;,
+  &quot;nit_o_identificacion_2&quot;: &quot;942-80-0517&quot;,
+  &quot;fecha_emision&quot;: &quot;04/13/2013&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: &quot;5640.17&quot;,
+  &quot;moneda&quot;: null,
+  &quot;concepto_general&quot;: &quot;VAT [%] Net worth VAT Gross worth&quot;,
+  &quot;campos_faltantes&quot;: [],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>2. batch1-0002.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: $ 6 236,77</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 12847181
+
+Date of issue:
+
+Seller:
+
+Fitzpatrick and Sons
+00480 Cook Cove
+Spencerport, UT 12036
+
+Tax Id: 998-99-5253
+IBAN: GB92PBPQ73499358975916
+
+ITEMS
+No. Description Qty
+1. HP Desktop Computer PC [J 4,00
+
+Core i5 16GB 2TB HD 256GB
+SSD 22&quot; LCD J Windows 10
+
+2. CUSTOM BUILT AMD RYZEN 3,00
+THREADRIPPER GAMING
+COMPUTER , 32 GB RAM,
+
+3: Fast Dell Optiplex Desktop PC 1,00
+Computer Dual Core 3.4Ghz
+8GB 1TB Win 10 Pro WIFI
+
+4. Dell Optiplex 790 Computer i7 3,00
+@ 3.40 Ghz Quad Core 250GB
+4GB Working
+
+a Vintage Microsolutions Pentium 2,00
+
+133mhz Desktop Tower PC
+Windows 95 5.25 Floppy
+
+SUMMARY
+
+VAT [%]
+10%
+
+Total
+
+03/03/2012
+
+UM
+
+eacl
+
+eac
+
+eac
+
+eac
+
+h
+
+n
+
+eac
+
+Client:
+Duncan PLC
+
+Unit 8799 Box 0703
+
+DPO AP 81970
+
+Tax Id: 911-82-7132
+
+Net price
+
+139,95
+
+1 400,00
+
+217,00
+
+159,99
+
+390,00
+
+Net worth
+6 236,77
+
+$ 6 236,77
+
+Net worth
+
+559,80
+
+4 200,00
+
+217,00
+
+479,97
+
+780,00
+
+VAT [%]
+
+10%
+
+10%
+
+10%
+
+10%
+
+10%
+
+VAT
+
+623,68
+
+$ 623,68
+
+Gross
+worth
+
+615,78
+
+4 620,00
+
+238,70
+
+527,97
+
+858,00
+
+Gross worth
+
+6 860,45
+
+$ 6 860,45</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;12847181&quot;,
+  &quot;proveedor&quot;: &quot;Fitzpatrick and Sons&quot;,
+  &quot;nit_o_identificacion&quot;: &quot;998-99-5253&quot;,
+  &quot;fecha_emision&quot;: &quot;03/03/2012&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: &quot;$ 6 236,77&quot;,
+  &quot;moneda&quot;: null,
+  &quot;concepto_general&quot;: &quot;Net worth&quot;,
+  &quot;campos_faltantes&quot;: [
+    &quot;nit_o_identificacion_cliente&quot;,
+    &quot;importe_impuesto&quot;,
+    &quot;importe_subtotal&quot;
+  ],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>3. batch1-0003.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: revisar</span>
+                <span>Total detectado: </span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 19471831
+
+Date of issue:
+
+Seller:
+
+Palmer Ltd
+9790 Bauer Hills Apt. 146
+South Patriciaton, SD 32497
+
+Tax Id: 924-71-1106
+IBAN: GBO5YUTG50853913677557
+
+ITEMS
+
+No. Description
+
+Ae 15&quot;x15&quot; White Decorative
+Coffee Table Top Lapis Lazuli
+Marquetery Patio Décor
+
+2. 4&#x27;x2&#x27; Marble Dining Table Top
+Pietra Dura Birds Inlay Art
+Furniture Decors B444
+
+3: 60 Inches Marble Dinning Table
+
+Top Hand Inlaid Garden Table
+with Gemstones
+
+SUMMARY
+
+Total
+
+04/09/2014
+
+Qty uM
+3,00 each
+5,00 each
+5,00 each
+
+VAT [%]
+
+10%
+
+Client:
+
+Net price
+
+645,77
+
+1 840,10
+
+5 908,00
+
+Net worth
+40 677,81
+
+$ 40 677,81
+
+Rios, Oneill and Rowe
+3571 Tina Trafficway
+Buckleyland, LA 97688
+
+Tax Id: 922-72-5979
+
+Net worth VAT [%]
+
+1937/31 10%
+9 200,50 10%
+29 540,00 10%
+
+VAT
+
+4 067,78
+
+$ 4 067,78
+
+Gross
+worth
+
+2 131,04
+
+10 120,55
+
+32 494,00
+
+Gross worth
+44 745,59
+
+$ 44 745,59</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;19471831&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;Palmer Ltd&quot;,
+    &quot;direccion&quot;: &quot;9790 Bauer Hills Apt. 146, South Patriciaton, SD 32497&quot;,
+    &quot;nit_o_identificacion&quot;: &quot;924-71-1106&quot;,
+    &quot;iban&quot;: &quot;GBO5YUTG50853913677557&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;924-71-1106&quot;,
+  &quot;fecha_emision&quot;: &quot;04/09/2014&quot;,
+  &quot;subtotal&quot;: [
+    {
+      &quot;cantidad&quot;: 3,
+      &quot;precio_unitario&quot;: 3.0
+    },
+    {
+      &quot;cantidad&quot;: 5,
+      &quot;precio_unitario&quot;: 5.0
+    },
+    {
+      &quot;cantidad&quot;: 5,
+      &quot;precio_unitario&quot;: 5.0
+    }
+  ],
+  &quot;impuesto&quot;: [
+    {
+      &quot; cantidad&quot;: 9
+    },
+    {
+      &quot;monto&quot;: 4
+    },
+    &quot;total_substantivo&quot;
+  ]
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>4. batch1-0004.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: revisar</span>
+                <span>Total detectado: 819.06</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 16273983
+
+Date of issue:
+
+Seller:
+
+Reyes, Holloway and Lee
+38676 Johnson Burg Suite 666
+West Rebeccamouth, SD 02588
+
+Tax Id: 909-83-7738
+IBAN: GB96VWUL52026848004193
+
+ITEMS
+No. Description Qty
+ils Handmade Thick round warm 4,00
+
+crochet Rug Carpet Mat 97%
+acrylic 3% me Floor Decor
+
+2. Rug White Moroccan Beni 2,00
+Ourain Trellis Shag Area Rug
+Authentic Handmade Carpet
+
+3: Abstract Living Room Carpet 1,00
+Home Decor Nordic Style
+Bedside Area Rug Floor Mats
+
+4. Leopard Printed Rug Skin Mat 1,00
+Leather Faux Fur Animals Area
+Rugs Home Carpets
+
+S: 1pc Exquisite Durable Foot 2,00
+
+Cloth Christmas Carpet Xmas
+Cushion for Kitchen
+
+SUMMARY
+
+VAT [%]
+10%
+
+Total
+
+04/01/2017
+
+UM
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+Client:
+Castillo LLC
+
+70391 Kelsey Terrace
+Garcialand, VT 41740
+
+Tax Id: 901-88-0463
+
+Net price
+
+44,99
+
+245,00
+
+24,01
+
+19,49
+
+ils\si7/
+
+Net worth
+744,60
+
+$ 744,60
+
+Net worth
+
+179,96
+
+490,00
+
+24,01
+
+19,49
+
+31,14
+
+VAT [%]
+
+10%
+
+10%
+
+10%
+
+10%
+
+10%
+
+VAT
+
+74,46
+
+$ 74,46
+
+Gross
+worth
+
+197,96
+
+539,00
+
+26,41
+
+21,44
+
+34,25
+
+Gross worth
+
+819,06
+
+$ 819,06</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;16273983&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;Reyes, Holloway and Lee&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;909-83-7738&quot;,
+  &quot;fecha_emision&quot;: null,
+  &quot;subtotal&quot;: 0.0,
+  &quot;impuesto&quot;: 74.46,
+  &quot;total&quot;: 819.06,
+  &quot;moneda&quot;: &quot;$&quot;,
+  &quot;concepto_general&quot;: null,
+  &quot;campos_faltantes&quot;: [
+    &quot;nit_o_identificacion&quot;,
+    &quot;fecha_emision&quot;
+  ],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>5. batch1-0005.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: $ 797.91</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 89969473
+
+Date of issue:
+
+Seller:
+
+Johnson-Martin
+3836 Moore Ports
+North Michael, MO 01844
+
+Tax Id: 972-82-0713
+IBAN: GB71GBDG68039919194335
+
+ITEMS
+No. Description Qty
+ils Wild West Wine 2,00
+2. Press Wine 15L Fruit Cider 2,00
+
+Apple Crusher Juice Grape
+Stainless Maker Grapes New
+
+By Wine Rack Holder Iron Art 3,00
+Hanging Racks Glass Cup
+Stemware Shelf Mounted 2
+Color
+
+4. Rust Proof Three Rows Tool 2,00
+Wine Glass Holder Simple Iron
+Wire Home Hanging Rack
+
+5: VTG 1970s MCM Brown Steel 1,00
+
+Tube Wall or Desk Mounted
+12-Wine Rack Bottle Holder
+
+SUMMARY
+
+VAT [%]
+10%
+
+Total
+
+10/29/2016
+
+UM
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+Client:
+
+Deleon, Davila and Allen
+355 King Lake Suite 071
+South Haleyshire, KY 55765
+
+Tax Id: 944-77-3882
+
+Net price Net worth VAT [%]
+
+27,00 54,00
+279,00 558,00
+18,75 56,25
+11,56 23,12
+34,00 34,00
+Net worth VAT
+725,37 72,54
+$ 725,37 $ 72,54
+
+10%
+
+10%
+
+10%
+
+10%
+
+10%
+
+Gross
+worth
+
+59,40
+
+613,80
+
+61,87
+
+25,43
+
+37,40
+
+Gross worth
+
+797,91
+
+$ 797,91</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;89969473&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;Johnson-Martin&quot;,
+    &quot;dirección&quot;: &quot;3836 Moore Ports\nNorth Michael, MO 01844&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;972-82-0713&quot;,
+  &quot;fecha_emision&quot;: &quot;10/29/2016&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: &quot;$ 797.91&quot;,
+  &quot;moneda&quot;: null,
+  &quot;concepto_general&quot;: &quot;VAT [10%] Total&quot;,
+  &quot;campos_faltantes&quot;: [
+    &quot;nit_o_identificacion&quot;,
+    &quot;proveedor&quot;,
+    &quot;subtotal&quot;,
+    &quot;impuesto&quot;,
+    &quot;moneda&quot;
+  ],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>6. batch1-0006.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: $ 732,34</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 72128555
+
+Date of issue:
+
+Seller:
+
+Obrien Group
+6217 Boyd Ville Apt. 758
+Robbinsberg, AZ 54997
+
+Tax Id: 905-82-5399
+IBAN: GB71QMAA96406297569205
+
+ITEMS
+No. Description Qty
+ils Fatawa Islamiyah (Islamic 2,00
+
+Verdicts) (8 Volume Set)
+
+2: Sasinowski M-Legacy Of Ra 1,00
+BOOK NEW
+By Time Life Books: The Old West 3,00
+
+Series ~ Complete 26 Volumes
++ Master Index mn853
+
+4. Tumbling by Caela Carter 3,00
+ae How to Win Friends &amp; Influence 2,00
+People
+SUMMARY
+VAT [%]
+10%
+Total
+
+12/25/2013
+
+UM
+
+Client:
+
+Duncan-Davis
+PSC 2324, Box 6632
+APO AP 93827
+
+Tax Id: 917-86-7656
+
+Net price Net worth VAT [%]
+99,90 199,80 10%
+19,40 19,40 10%
+
+139,95 419,85 10%
+4,49 13,47 10%
+6,62 13,24 10%
+
+Net worth VAT
+665,76 66,58
+$ 665,76 $ 66,58
+
+Gross
+
+worth
+
+219,78
+
+21,34
+
+461,83
+
+14,82
+
+14,56
+
+Gross worth
+
+732,34
+
+$ 732,34</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;72128555&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;O&#x27;Brien Group&quot;,
+    &quot;direccion&quot;: &quot;6217 Boyd Ville Apt. 758, Robbinsberg, AZ 54997&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;905-82-5399&quot;,
+  &quot;fecha_emision&quot;: &quot;12/25/2013&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: &quot;$ 732,34&quot;,
+  &quot;moneda&quot;: null,
+  &quot;concepto_general&quot;: null,
+  &quot;campos_faltantes&quot;: [
+    &quot;subtotal&quot;,
+    &quot;impuesto&quot;
+  ],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>7. batch1-0007.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: revisar</span>
+                <span>Total detectado: </span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 11580833
+
+Date of issue:
+
+Seller:
+
+Wood, Simpson and Summers
+7000 Graves Ville
+Juliastad, OH 02764
+
+Tax Id: 968-86-1662
+IBAN: GB61VHVS67246807986062
+
+ITEMS
+No. Description Qty
+1. Dell Optiplex SFF Desktop 1,00
+Computer Windows 10 4GB
+160GB
+2. Dell Desktop Computer{JIntel 3,00
+
+Core 2 Duo 8GB 1TB HD
+Windows 10 PC 22&quot; LCD Wifi
+
+3: HP 6200 Pro Core i7 3.4GHz 5,00
+Quad Core 16GB 500GB
+Computer
+
+4. Vintage Microsolutions Pentium 3,00
+
+133mhz Desktop Tower PC
+Windows 95 5.25 Floppy
+
+S: Dell OptiPlex 7060 SFF 4,00
+Computer, 8th Gen Core i5, 8GB
+DDR4, New 240GB SSD, DVD
+
+6. Custom Gaming PC Computer 1,00
+FX-6300 3.5GHz 8GB RAM
+
+128GB SSD 1 TB HDD RX 580
+4GB
+
+7. Custom Build HP Desktop 2,00
+Computer 16GB | 2TB | SSD |
+Windows 10 Windows 7 PC WiFi
+
+SUMMARY
+
+VAT [%]
+10%
+
+Total
+
+11/24/2019
+
+UM
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+Client:
+
+Tapia LLC
+53393 Peters Overpass
+Boothside, WY 76847
+
+Tax Id: 979-96-3992
+
+Net price Net worth VAT [%]
+89,99 89,99 10%
+69,95 209,85 10%
+
+256,68 1 283,40 10%
+390,00 1 170,00 10%
+202,50 810,00 10%
+449,99 449,99 10%
+329,00 658,00 10%
+Net worth VAT
+4 671,23 467,12
+$ 4 671,23 $ 467,12
+
+Gross
+worth
+
+98,99
+
+230,84
+
+1 411,74
+
+1 287,00
+
+891,00
+
+494,99
+
+723,80
+
+Gross worth
+
+5 138,35
+
+$5 138,35</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: 11580833,
+  &quot;proveedor&quot;: &quot;Wood, Simpson and Summers&quot;,
+  &quot;nit_o_identificacion&quot;: &quot;968-86-1662&quot;,
+  &quot;fecha_emision&quot;: &quot;11/24/2019&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: null,
+  &quot;moneda&quot;: null,
+  &quot;concepto_general&quot;: null,
+  &quot;campos_faltantes&quot;: [
+    &quot; subtotal&quot;,
+    &quot; impuesto&quot;,
+    &quot; total&quot;
+  ],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>8. batch1-0008.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: $12,973.88</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 74589240
+
+Date of issue:
+
+Seller:
+
+Hall-Boyd
+8719 Reed Street Apt. 120
+East Michelleborough, KY 93895
+
+Tax Id: 977-76-9492
+IBAN: GB51FSWB55572342266497
+
+ITEMS
+No. Description Qty
+ils 3D Printed Mat Vortex Illusion 3,00
+Living room Rug Carpet Floors
+Doors Round Mat
+2. New Golden Brown Oriental Rug 5,00
+4X6 Oushak Chobi Floral
+Hand-Knotted Foyer Carpet
+oo YILONG 5.5&#x27;x8&#x27; Handknotted 1,00
+Silk Area Rugs Home Decor
+Classic Blue Carpet 0790
+4. Pretty Woman Small Large Long 1,00
+Floor Carpet Area Rugs Various
+Size Soft Rug
+SUMMARY
+VAT [%]
+
+10%
+
+Total
+
+12/08/2013
+
+UM
+
+eacn
+
+eacn
+
+eacn
+
+eacn
+
+Client:
+
+Haas and Sons
+65628 Brittany Dale
+Walterschester, LA 26239
+
+Tax Id: 981-73-4585
+
+Net price Net worth VAT [%]
+11,63 34,89 10%
+232,65 1 163,25 10%
+10 560,00 10 560,00 10%
+36,30 36,30 10%
+Net worth VAT
+11 794,44 1179,44
+$11 794,44 $1179,44
+
+Gross
+worth
+
+38,38
+
+1 279,58
+
+11 616,00
+
+39,93
+
+Gross worth
+
+12 973,88
+
+$ 12 973,88</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;74589240&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;Hall-Boyd&quot;,
+    &quot;direccion&quot;: &quot;8719 Reed Street Apt. 120&quot;,
+    &quot;ciudad&quot;: &quot;East Michelleborough&quot;,
+    &quot;codigo_postal&quot;: &quot;93895&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;977-76-9492&quot;,
+  &quot;fecha_emision&quot;: &quot;12/08/2013&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: &quot;$12,973.88&quot;,
+  &quot;moneda&quot;: &quot;$USD&quot;,
+  &quot;concepto_general&quot;: &quot;Sumario&quot;,
+  &quot;campos_faltantes&quot;: [],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>9. batch1-0009.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: $ 124.79</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 81978187
+
+Date of issue:
+
+Seller:
+
+Padilla-Miller
+53017 Lopez Locks
+Alecborough, OH 49620
+
+Tax Id: 957-92-5322
+IBAN: GB91VPMR74805066714957
+
+ITEMS
+No. Description Qty
+ils Wine Bottle Holder 5,00
+2. Cuisinart Stainless Steel Electric 3,00
+Wine Opener - CWO-25 - Brand
+New in the Box
+SUMMARY
+VAT [%]
+
+10%
+
+Total
+
+UM
+
+each
+
+each
+
+01/17/2013
+
+Client:
+
+Johnson Ltd
+86731 Ryan Throughway Suite 743
+West Jason, CT 15849
+
+Tax Id: 922-87-4664
+
+Net price
+
+Net worth VAT [%]
+
+10,75 53,75 10%
+
+19,90 59,70 10%
+Net worth VAT
+113,45 11,34
+$ 113,45 $ 11,34
+
+Gross
+worth
+
+59,13
+
+65,67
+
+Gross worth
+124,79
+
+$ 124,79</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;81978187&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;Padilla-Miller&quot;,
+    &quot;dirección&quot;: &quot;53017 Lopez Locks, Alecborough, OH 49620&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;957-92-5322&quot;,
+  &quot;fecha_emision&quot;: &quot;01/17/2013&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: &quot;$ 124.79&quot;,
+  &quot;moneda&quot;: &quot;$&quot;,
+  &quot;concepto_general&quot;: &quot;VAT %10.75, Net worth VAT %11.34, Net price $113.45&quot;,
+  &quot;campos_faltantes&quot;: [],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
+        <article class="comparativo">
+            <h3>10. batch1-0010.jpg</h3>
+            <div class="meta">
+                <span>OCR usado: ORIGINAL</span>
+                <span>Estado: procesado</span>
+                <span>Total detectado: 5975.75</span>
+            </div>
+            <div class="columnas-comparativo">
+                <section>
+                    <h4>Texto leido por OCR</h4>
+                    <pre>Invoice no: 99314100
+
+Date of issue: 06/25/2014
+
+Seller:
+
+Michael, Farrell and Lee
+95360 Washington Inlet
+Port Sandraview, CT 01507
+
+Tax Id: 993-76-1179
+IBAN: GB20WFQR49970703277369
+
+ITEMS
+No. Description Qty UM
+ils Real Madrid Inflatable Chair 5,00 each
+(SG16136)
+2. 60 Inches Marble Dinning Table 1,00 each
+
+Top Inlay Work Lawn Table with
+Multi Color Stones
+
+SUMMARY
+
+VAT [%]
+10%
+
+Total
+
+Client:
+
+Collins, Barrett and Schroeder
+2314 Beard Via
+Kellybury, GA 19687
+
+Tax Id: 908-81-7850
+
+Net price Net worth VAT [%]
+
+43,95 219,75 10%
+
+5 756,00 5 756,00 10%
+Net worth VAT
+5 975,75 597,58
+$5 975,75 $ 597,58
+
+Gross
+worth
+
+241,73
+
+6 331,60
+
+Gross worth
+6573,33)
+
+$ 6 573,33</pre>
+                </section>
+                <section>
+                    <h4>Resultado estructurado por Ollama</h4>
+                    <pre>{
+  &quot;tipo_documento&quot;: &quot;factura&quot;,
+  &quot;numero_factura&quot;: &quot;99314100&quot;,
+  &quot;proveedor&quot;: {
+    &quot;nombre&quot;: &quot;Michael, Farrell and Lee&quot;,
+    &quot;direccion&quot;: &quot;95360 Washington Inlet, Port Sandraview, CT 01507&quot;
+  },
+  &quot;nit_o_identificacion&quot;: &quot;993-76-1179&quot;,
+  &quot;fecha_emision&quot;: &quot;06/25/2014&quot;,
+  &quot;subtotal&quot;: null,
+  &quot;impuesto&quot;: null,
+  &quot;total&quot;: 5975.75,
+  &quot;moneda&quot;: &quot;$&quot;,
+  &quot;concepto_general&quot;: null,
+  &quot;campos_faltantes&quot;: [],
+  &quot;requiere_revision&quot;: false,
+  &quot;observaciones&quot;: null
+}</pre>
+                </section>
+            </div>
+        </article>
+
 
     <h2>Resultados</h2>
     
@@ -64,7 +1395,7 @@
         <tr><th>archivo</th><th>tipo_documento</th><th>numero_factura</th><th>proveedor</th><th>nit_o_identificacion</th><th>fecha_emision</th><th>subtotal</th><th>impuesto</th><th>total</th><th>moneda</th><th>concepto_general</th><th>metodo_ocr</th><th>caracteres_original</th><th>caracteres_preprocesada</th><th>campos_faltantes</th><th>requiere_revision</th><th>estado</th><th>observaciones</th></tr>
     </thead>
     <tbody>
-        <tr><td>batch1-0001.jpg</td><td>factura</td><td>51109338</td><td>Andrews, Kirby and Valdez Becker Ltd</td><td>945-82-2137, 942-80-0517</td><td>04/13/2013</td><td></td><td></td><td>$5 640,17</td><td></td><td></td><td>ORIGINAL</td><td>1209</td><td>1236</td><td>nit_o_identificacion</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0002.jpg</td><td>factura</td><td>12847181</td><td>Fitzpatrick and Sons</td><td>998-99-5253</td><td>03/03/2012</td><td></td><td></td><td>$6,236.77</td><td>$</td><td>Net worth</td><td>ORIGINAL</td><td>1033</td><td>1017</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0003.jpg</td><td>factura</td><td>19471831</td><td>{&#x27;nombre&#x27;: &#x27;Palmer Ltd&#x27;, &#x27;dirección&#x27;: &#x27;9790 Bauer Hills Apt. 146 South Patriciaton, SD 32497&#x27;}</td><td>924-71-1106</td><td>04/09/2014</td><td>$ 1 840,10</td><td>$ 1937/31 10%</td><td>$ 40 677,81</td><td></td><td></td><td>ORIGINAL</td><td>847</td><td>845</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0004.jpg</td><td>factura</td><td>16273983</td><td>{&#x27;nombre&#x27;: &#x27;Reyes, Holloway and Lee&#x27;, &#x27;direccion&#x27;: &#x27;38676 Johnson Burg Suite 666&#x27;, &#x27;ciudad&#x27;: &#x27;West Rebeccamouth&#x27;, &#x27;estado&#x27;: &#x27;SD&#x27;, &#x27;codigo_postal&#x27;: &#x27;02588&#x27;}</td><td>909-83-7738</td><td>04/01/2017</td><td></td><td></td><td>$ 744,60</td><td></td><td></td><td>ORIGINAL</td><td>1064</td><td>1044</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0005.jpg</td><td>factura</td><td>89969473</td><td>Johnson-Martin</td><td>972-82-0713</td><td>10/29/2016</td><td>27.0</td><td>725.37</td><td>797.91</td><td>$</td><td></td><td>ORIGINAL</td><td>983</td><td>944</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0006.jpg</td><td>factura</td><td>72128555</td><td>Obrien Group</td><td>905-82-5399</td><td>12/25/2013</td><td></td><td></td><td>665,76</td><td>USD</td><td>Net worth</td><td>ORIGINAL</td><td>813</td><td>816</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0007.jpg</td><td>factura</td><td>11580833</td><td>Wood, Simpson and Summers</td><td>968-86-1662</td><td>11/24/2019</td><td></td><td></td><td>$4 671,23</td><td>USD</td><td>Gross worth</td><td>ORIGINAL</td><td>1242</td><td>1237</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0008.jpg</td><td>factura</td><td>74589240</td><td>Hall-Boyd</td><td>977-76-9492</td><td>12/08/2013</td><td></td><td></td><td>$11 794,44</td><td></td><td></td><td>ORIGINAL</td><td>933</td><td>927</td><td>nit_o_identificacion, impuesto, moneda, concepto_general</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0009.jpg</td><td>factura</td><td>81978187</td><td>Padilla-Miller</td><td>957-92-5322</td><td>01/17/2013</td><td></td><td></td><td>$ 124.79</td><td></td><td></td><td>ORIGINAL</td><td>610</td><td>608</td><td>nit_o_identificacion, subtotal, impuesto</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0010.jpg</td><td>factura</td><td>99314100</td><td>{&#x27;nombre&#x27;: &#x27;Michael, Farrell and Lee&#x27;, &#x27;direccion&#x27;: &#x27;95360 Washington Inlet&#x27;, &#x27;codigo_postal&#x27;: &#x27;Port Sandraview, CT 01507&#x27;, &#x27;nit_o_identificacion&#x27;: &#x27;993-76-1179&#x27;}</td><td>993-76-1179</td><td>06/25/2014</td><td></td><td></td><td>$6 573,33</td><td></td><td></td><td>ORIGINAL</td><td>669</td><td>666</td><td></td><td>False</td><td>procesado</td><td></td></tr>
+        <tr><td>batch1-0001.jpg</td><td>factura</td><td>51109338</td><td>Andrews, Kirby and Valdez Becker Ltd</td><td>945-82-2137</td><td>04/13/2013</td><td></td><td></td><td>5640.17</td><td></td><td>VAT [%] Net worth VAT Gross worth</td><td>ORIGINAL</td><td>1209</td><td>1236</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0002.jpg</td><td>factura</td><td>12847181</td><td>Fitzpatrick and Sons</td><td>998-99-5253</td><td>03/03/2012</td><td></td><td></td><td>$ 6 236,77</td><td></td><td>Net worth</td><td>ORIGINAL</td><td>1033</td><td>1017</td><td>nit_o_identificacion_cliente, importe_impuesto, importe_subtotal</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0003.jpg</td><td>factura</td><td>19471831</td><td>{&#x27;nombre&#x27;: &#x27;Palmer Ltd&#x27;, &#x27;direccion&#x27;: &#x27;9790 Bauer Hills Apt. 146, South Patriciaton, SD 32497&#x27;, &#x27;nit_o_identificacion&#x27;: &#x27;924-71-1106&#x27;, &#x27;iban&#x27;: &#x27;GBO5YUTG50853913677557&#x27;}</td><td>924-71-1106</td><td>04/09/2014</td><td>{&#x27;cantidad&#x27;: 3, &#x27;precio_unitario&#x27;: 3.0}, {&#x27;cantidad&#x27;: 5, &#x27;precio_unitario&#x27;: 5.0}, {&#x27;cantidad&#x27;: 5, &#x27;precio_unitario&#x27;: 5.0}</td><td>{&#x27; cantidad&#x27;: 9}, {&#x27;monto&#x27;: 4}, total_substantivo</td><td></td><td></td><td></td><td>ORIGINAL</td><td>847</td><td>845</td><td>total</td><td>True</td><td>revisar</td><td>Falta total</td></tr><tr><td>batch1-0004.jpg</td><td>factura</td><td>16273983</td><td>{&#x27;nombre&#x27;: &#x27;Reyes, Holloway and Lee&#x27;}</td><td>909-83-7738</td><td></td><td>0.0</td><td>74.46</td><td>819.06</td><td>$</td><td></td><td>ORIGINAL</td><td>1064</td><td>1044</td><td>nit_o_identificacion, fecha_emision</td><td>True</td><td>revisar</td><td>Falta fecha_emision</td></tr><tr><td>batch1-0005.jpg</td><td>factura</td><td>89969473</td><td>{&#x27;nombre&#x27;: &#x27;Johnson-Martin&#x27;, &#x27;dirección&#x27;: &#x27;3836 Moore Ports\nNorth Michael, MO 01844&#x27;}</td><td>972-82-0713</td><td>10/29/2016</td><td></td><td></td><td>$ 797.91</td><td></td><td>VAT [10%] Total</td><td>ORIGINAL</td><td>983</td><td>944</td><td>nit_o_identificacion, proveedor, subtotal, impuesto, moneda</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0006.jpg</td><td>factura</td><td>72128555</td><td>{&#x27;nombre&#x27;: &quot;O&#x27;Brien Group&quot;, &#x27;direccion&#x27;: &#x27;6217 Boyd Ville Apt. 758, Robbinsberg, AZ 54997&#x27;}</td><td>905-82-5399</td><td>12/25/2013</td><td></td><td></td><td>$ 732,34</td><td></td><td></td><td>ORIGINAL</td><td>813</td><td>816</td><td>subtotal, impuesto</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0007.jpg</td><td>factura</td><td>11580833</td><td>Wood, Simpson and Summers</td><td>968-86-1662</td><td>11/24/2019</td><td></td><td></td><td></td><td></td><td></td><td>ORIGINAL</td><td>1242</td><td>1237</td><td> subtotal,  impuesto,  total, total</td><td>True</td><td>revisar</td><td>Falta total</td></tr><tr><td>batch1-0008.jpg</td><td>factura</td><td>74589240</td><td>{&#x27;nombre&#x27;: &#x27;Hall-Boyd&#x27;, &#x27;direccion&#x27;: &#x27;8719 Reed Street Apt. 120&#x27;, &#x27;ciudad&#x27;: &#x27;East Michelleborough&#x27;, &#x27;codigo_postal&#x27;: &#x27;93895&#x27;}</td><td>977-76-9492</td><td>12/08/2013</td><td></td><td></td><td>$12,973.88</td><td>$USD</td><td>Sumario</td><td>ORIGINAL</td><td>933</td><td>927</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0009.jpg</td><td>factura</td><td>81978187</td><td>{&#x27;nombre&#x27;: &#x27;Padilla-Miller&#x27;, &#x27;dirección&#x27;: &#x27;53017 Lopez Locks, Alecborough, OH 49620&#x27;}</td><td>957-92-5322</td><td>01/17/2013</td><td></td><td></td><td>$ 124.79</td><td>$</td><td>VAT %10.75, Net worth VAT %11.34, Net price $113.45</td><td>ORIGINAL</td><td>610</td><td>608</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0010.jpg</td><td>factura</td><td>99314100</td><td>{&#x27;nombre&#x27;: &#x27;Michael, Farrell and Lee&#x27;, &#x27;direccion&#x27;: &#x27;95360 Washington Inlet, Port Sandraview, CT 01507&#x27;}</td><td>993-76-1179</td><td>06/25/2014</td><td></td><td></td><td>5975.75</td><td>$</td><td></td><td>ORIGINAL</td><td>669</td><td>666</td><td></td><td>False</td><td>procesado</td><td></td></tr>
     </tbody>
 </table>
 

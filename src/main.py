@@ -27,6 +27,7 @@ RUTA_RESULTADOS = CARPETA_SALIDAS / "resultados.csv"
 RUTA_ERRORES = CARPETA_SALIDAS / "errores.csv"
 RUTA_REPORTE = CARPETA_SALIDAS / "reporte.html"
 MIN_CARACTERES_OCR = 100
+MAX_FACTURAS_REPORTE = 10
 
 
 def crear_carpetas():
@@ -189,6 +190,9 @@ def main():
 
     imagenes = buscar_imagenes()
 
+    total_encontradas = len(imagenes)
+    imagenes = imagenes[:MAX_FACTURAS_REPORTE]
+
     if not imagenes:
         print("No se encontraron imagenes en dataset/imagenes.")
         generar_reporte_html(
@@ -249,7 +253,8 @@ def main():
     )
 
     print("Proceso finalizado.")
-    print(f"Facturas encontradas: {len(imagenes)}")
+    print(f"Facturas encontradas: {total_encontradas}")
+    print(f"Facturas usadas en la POC: {len(imagenes)}")
     print(f"Procesadas correctamente: {total_ok}")
     print(f"Requieren revision: {total_revision}")
     print(f"Con error: {total_error}")
