@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de facturas OCR + Ollama</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 32px;
+            color: #222;
+            background-color: #fafafa;
+        }
+
+        h1, h2 {
+            color: #1f2937;
+        }
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .dato {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 28px;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #eef2f7;
+        }
+    </style>
+</head>
+<body>
+    <h1>Extraccion automatica de datos desde facturas</h1>
+
+    <div class="resumen">
+        <div class="dato">Total de facturas encontradas: 10</div>
+        <div class="dato">Procesadas correctamente: 10</div>
+        <div class="dato">Requieren revision: 0</div>
+        <div class="dato">Con error: 0</div>
+    </div>
+
+    <h2>Resultados</h2>
+    
+<table>
+    <thead>
+        <tr><th>archivo</th><th>tipo_documento</th><th>numero_factura</th><th>proveedor</th><th>nit_o_identificacion</th><th>fecha_emision</th><th>subtotal</th><th>impuesto</th><th>total</th><th>moneda</th><th>concepto_general</th><th>metodo_ocr</th><th>caracteres_original</th><th>caracteres_preprocesada</th><th>campos_faltantes</th><th>requiere_revision</th><th>estado</th><th>observaciones</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>batch1-0001.jpg</td><td>factura</td><td>51109338</td><td>Andrews, Kirby and Valdez Becker Ltd</td><td>945-82-2137, 942-80-0517</td><td>04/13/2013</td><td></td><td></td><td>$5 640,17</td><td></td><td></td><td>ORIGINAL</td><td>1209</td><td>1236</td><td>nit_o_identificacion</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0002.jpg</td><td>factura</td><td>12847181</td><td>Fitzpatrick and Sons</td><td>998-99-5253</td><td>03/03/2012</td><td></td><td></td><td>$6,236.77</td><td>$</td><td>Net worth</td><td>ORIGINAL</td><td>1033</td><td>1017</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0003.jpg</td><td>factura</td><td>19471831</td><td>{&#x27;nombre&#x27;: &#x27;Palmer Ltd&#x27;, &#x27;dirección&#x27;: &#x27;9790 Bauer Hills Apt. 146 South Patriciaton, SD 32497&#x27;}</td><td>924-71-1106</td><td>04/09/2014</td><td>$ 1 840,10</td><td>$ 1937/31 10%</td><td>$ 40 677,81</td><td></td><td></td><td>ORIGINAL</td><td>847</td><td>845</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0004.jpg</td><td>factura</td><td>16273983</td><td>{&#x27;nombre&#x27;: &#x27;Reyes, Holloway and Lee&#x27;, &#x27;direccion&#x27;: &#x27;38676 Johnson Burg Suite 666&#x27;, &#x27;ciudad&#x27;: &#x27;West Rebeccamouth&#x27;, &#x27;estado&#x27;: &#x27;SD&#x27;, &#x27;codigo_postal&#x27;: &#x27;02588&#x27;}</td><td>909-83-7738</td><td>04/01/2017</td><td></td><td></td><td>$ 744,60</td><td></td><td></td><td>ORIGINAL</td><td>1064</td><td>1044</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0005.jpg</td><td>factura</td><td>89969473</td><td>Johnson-Martin</td><td>972-82-0713</td><td>10/29/2016</td><td>27.0</td><td>725.37</td><td>797.91</td><td>$</td><td></td><td>ORIGINAL</td><td>983</td><td>944</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0006.jpg</td><td>factura</td><td>72128555</td><td>Obrien Group</td><td>905-82-5399</td><td>12/25/2013</td><td></td><td></td><td>665,76</td><td>USD</td><td>Net worth</td><td>ORIGINAL</td><td>813</td><td>816</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0007.jpg</td><td>factura</td><td>11580833</td><td>Wood, Simpson and Summers</td><td>968-86-1662</td><td>11/24/2019</td><td></td><td></td><td>$4 671,23</td><td>USD</td><td>Gross worth</td><td>ORIGINAL</td><td>1242</td><td>1237</td><td></td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0008.jpg</td><td>factura</td><td>74589240</td><td>Hall-Boyd</td><td>977-76-9492</td><td>12/08/2013</td><td></td><td></td><td>$11 794,44</td><td></td><td></td><td>ORIGINAL</td><td>933</td><td>927</td><td>nit_o_identificacion, impuesto, moneda, concepto_general</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0009.jpg</td><td>factura</td><td>81978187</td><td>Padilla-Miller</td><td>957-92-5322</td><td>01/17/2013</td><td></td><td></td><td>$ 124.79</td><td></td><td></td><td>ORIGINAL</td><td>610</td><td>608</td><td>nit_o_identificacion, subtotal, impuesto</td><td>False</td><td>procesado</td><td></td></tr><tr><td>batch1-0010.jpg</td><td>factura</td><td>99314100</td><td>{&#x27;nombre&#x27;: &#x27;Michael, Farrell and Lee&#x27;, &#x27;direccion&#x27;: &#x27;95360 Washington Inlet&#x27;, &#x27;codigo_postal&#x27;: &#x27;Port Sandraview, CT 01507&#x27;, &#x27;nit_o_identificacion&#x27;: &#x27;993-76-1179&#x27;}</td><td>993-76-1179</td><td>06/25/2014</td><td></td><td></td><td>$6 573,33</td><td></td><td></td><td>ORIGINAL</td><td>669</td><td>666</td><td></td><td>False</td><td>procesado</td><td></td></tr>
+    </tbody>
+</table>
+
+
+    <h2>Errores</h2>
+    
+<table>
+    <thead>
+        <tr><th>archivo</th><th>etapa</th><th>error</th></tr>
+    </thead>
+    <tbody>
+        
+    </tbody>
+</table>
+
+</body>
+</html>
